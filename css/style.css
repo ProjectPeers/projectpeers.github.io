@@ -566,3 +566,15 @@ p { margin: 0 0 1rem; }
   .site-header, .skip-link { display: none; }
   html, body, .hero, .section-alt, .site-footer, .card, .step { background: #fff !important; color: #000 !important; }
 }
+
+/* LinkedIn button on each team card: LinkedIn's white logo on LinkedIn blue. It sits above the card's
+   full-size toggle (.person-toggle::after, z-index 2), so a click opens the profile, not the card. */
+.li-link {
+  position: relative; z-index: 4; display: inline-flex; align-items: center;
+  margin-top: .85rem; padding: .4rem .7rem; border-radius: 8px; background: #0a66c2;
+  transition: background-color .17s;
+}
+.li-link img { display: block; height: 20px; width: auto; }
+a.li-link:hover { background: #004182; }
+a.li-link:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.li-link-pending { pointer-events: none; }   /* link still to come: same look; a click falls through to the card */
