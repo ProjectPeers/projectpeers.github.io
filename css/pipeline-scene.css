@@ -56,6 +56,19 @@
 .belt-scene .icon-sound-off { display: none; }
 .belt-scene.is-muted .icon-sound-off { display: inline; }
 .belt-scene.is-muted .icon-sound-on { display: none; }
+.belt-controls .btn[hidden] { display: none; }
+.belt-scene .icon-full-exit { display: none; }
+.belt-scene.is-full .icon-full-exit { display: inline; }
+.belt-scene.is-full .icon-full-enter { display: none; }
+
+/* Full screen: the panel fills the screen, the scene keeps 16:9 and grows as large as fits above the toolbar. */
+.belt-panel:fullscreen { display: flex; flex-direction: column; justify-content: center; border: 0; border-radius: 0; padding: 1rem; background: var(--navy, #0e1726); }
+.belt-panel:-webkit-full-screen { display: flex; flex-direction: column; justify-content: center; border: 0; border-radius: 0; padding: 1rem; background: var(--navy, #0e1726); }
+.belt-panel:fullscreen .belt-stage { flex: 1 1 auto; min-height: 0; container-type: size; display: flex; align-items: center; justify-content: center; background: transparent; border: 0; box-shadow: none; }
+.belt-panel:-webkit-full-screen .belt-stage { flex: 1 1 auto; min-height: 0; container-type: size; display: flex; align-items: center; justify-content: center; background: transparent; border: 0; box-shadow: none; }
+.belt-panel:fullscreen .belt-stage svg { width: min(100cqw, 100cqh * 16 / 9); height: auto; background: #f1efeb; border-radius: 12px; }
+.belt-panel:-webkit-full-screen .belt-stage svg { width: min(100cqw, 100cqh * 16 / 9); height: auto; background: #f1efeb; border-radius: 12px; }
+.belt-panel:fullscreen .belt-controls { flex: none; }
 .belt-scrub { flex: 1 1 10rem; accent-color: var(--gold); min-width: 8rem; }
 .belt-time { font-family: var(--mono); font-variant-numeric: tabular-nums; color: var(--subtle); font-size: .95rem; min-width: 5.5rem; text-align: right; }
 .belt-hint { color: var(--subtle); font-size: .95rem; margin: .6rem 0 0; }

@@ -1147,6 +1147,39 @@
   scrub.addEventListener('input', function () { master.time(Number(scrub.value) / 10); t = clockProxy.t; render(t, amb); markStep(); seekAudio(t); });
   svg.addEventListener('click', function () { playBtn.click(); });
 
+  // Full screen: the panel (scene and toolbar) fills the screen. Hidden where the browser can't do it
+  // (an iPhone only allows full screen for video), so the button never does nothing.
+  var fullBtn = fig.querySelector('[data-belt="full"]');
+  var panel = fig.querySelector('.belt-panel');
+  var canFull = !!(panel && (panel.requestFullscreen || panel.webkitRequestFullscreen) &&
+    (document.fullscreenEnabled || document.webkitFullscreenEnabled));
+  function fullEl() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
+  if (fullBtn && canFull) {
+    fullBtn.hidden = false;
+    fullBtn.addEventListener('click', function () {
+      if (fullEl()) {
+        (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+      } else {
+        var req = (panel.requestFullscreen || panel.webkitRequestFullscreen).call(panel);
+        // On a phone, turn to landscape where the browser allows it; ignored elsewhere.
+        if (req && req.then) req.then(function () {
+          if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(function () {});
+        }).catch(function () {});
+      }
+    });
+    var onFull = function () {
+      var on = fullEl() === panel;
+      fullBtn.setAttribute('aria-pressed', String(on));
+      fullBtn.querySelector('.belt-btn-label').textContent = on ? 'Exit full screen' : 'Full screen';
+      fig.classList.toggle('is-full', on);
+      if (on) visible = true; // the observer may not count a full-screen panel as on screen
+      syncAudio();
+      loop();
+    };
+    document.addEventListener('fullscreenchange', onFull);
+    document.addEventListener('webkitfullscreenchange', onFull);
+  }
+
   function wanted() { return visible && !document.hidden && (playing || !reduceMotion); }
   function tick(time, deltaTime) {
     var dt = Math.min(0.1, deltaTime / 1000);
