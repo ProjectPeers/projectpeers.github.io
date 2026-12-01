@@ -1057,7 +1057,7 @@
   var timeOut = fig.querySelector('.belt-time');
   function fmt(t) { var s = Math.floor(t); return '0:' + (s < 10 ? '0' : '') + s; }
 
-  var t = 0, amb = 0, playing = false, visible = false;
+  var t = 0, amb = 0, playing = false, visible = false, onPage = false;
 
   // ---------- GSAP clock ----------
   // One 30-second GSAP timeline is the walkthrough clock: Play, Pause, Replay and the slider drive it, and
@@ -1172,7 +1172,8 @@
       fullBtn.setAttribute('aria-pressed', String(on));
       fullBtn.querySelector('.belt-btn-label').textContent = on ? 'Exit full screen' : 'Full screen';
       fig.classList.toggle('is-full', on);
-      if (on) visible = true; // the observer may not count a full-screen panel as on screen
+      // The page behind a full-screen panel counts as off screen, which would hold the walkthrough still.
+      visible = on || onPage;
       syncAudio();
       loop();
     };
@@ -1209,13 +1210,14 @@
   document.addEventListener('visibilitychange', function () { syncAudio(); loop(); });
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (entries) {
-      visible = entries[0].isIntersecting;
+      onPage = entries[0].isIntersecting;
+      visible = onPage || (!!panel && fullEl() === panel);
       // Fetch the sound (372 KB) once the scene is on screen, so Play starts without a wait.
       if (visible && audio && audio.preload === 'none') { audio.preload = 'auto'; audio.load(); }
       syncAudio();
       loop();
     }, { threshold: 0.15 }).observe(fig);
-  } else { visible = true; }
+  } else { visible = onPage = true; }
 
   scrub.max = DURATION * 10;
   render(0, 0);

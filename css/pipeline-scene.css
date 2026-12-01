@@ -61,9 +61,10 @@
 .belt-scene.is-full .icon-full-exit { display: inline; }
 .belt-scene.is-full .icon-full-enter { display: none; }
 
-/* Full screen: the panel fills the screen, the scene keeps 16:9 and grows as large as fits above the toolbar. */
-.belt-panel:fullscreen { display: flex; flex-direction: column; justify-content: center; border: 0; border-radius: 0; padding: 1rem; background: var(--navy, #0e1726); }
-.belt-panel:-webkit-full-screen { display: flex; flex-direction: column; justify-content: center; border: 0; border-radius: 0; padding: 1rem; background: var(--navy, #0e1726); }
+/* Full screen: the scroll reveal (js/scroll-story.js) is switched off, since leaving the page resets the scroll.
+   The panel fills the screen, the scene keeps 16:9 and grows as large as fits above the toolbar. */
+.belt-panel:fullscreen { translate: none !important; scale: none !important; opacity: 1 !important; display: flex; flex-direction: column; justify-content: center; border: 0; border-radius: 0; padding: 1rem; background: var(--navy, #0e1726); }
+.belt-panel:-webkit-full-screen { translate: none !important; scale: none !important; opacity: 1 !important; display: flex; flex-direction: column; justify-content: center; border: 0; border-radius: 0; padding: 1rem; background: var(--navy, #0e1726); }
 .belt-panel:fullscreen .belt-stage { flex: 1 1 auto; min-height: 0; container-type: size; display: flex; align-items: center; justify-content: center; background: transparent; border: 0; box-shadow: none; }
 .belt-panel:-webkit-full-screen .belt-stage { flex: 1 1 auto; min-height: 0; container-type: size; display: flex; align-items: center; justify-content: center; background: transparent; border: 0; box-shadow: none; }
 .belt-panel:fullscreen .belt-stage svg { width: min(100cqw, 100cqh * 16 / 9); height: auto; background: #f1efeb; border-radius: 12px; }
