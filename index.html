@@ -298,7 +298,7 @@
             <span class="step-node" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M5.5 18.5l1.8-1.8M16.7 7.3l1.8-1.8"/></svg></span>
             <span class="step-num" aria-hidden="true">2</span>
             <h3>Continuous Integration</h3>
-            <p>GitHub Actions builds the app and runs static analysis, unit, integration and end-to-end tests, a container check, and security scans (CodeQL and OWASP Dependency-Check).</p>
+            <p>GitHub Actions builds the app and runs the unit, integration and end-to-end tests. It also runs static analysis, a container check and two security scans: CodeQL and OWASP Dependency-Check.</p>
           </li>
           <li class="step">
             <span class="step-node" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5.5c0 4.4 3 7.8 7 9.5 4-1.7 7-5.1 7-9.5V6z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/></svg></span>
@@ -310,19 +310,19 @@
             <span class="step-node" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 18.5H6.8a4.3 4.3 0 0 1-.6-8.5A5.8 5.8 0 0 1 17.4 8.6a4.6 4.6 0 0 1-.4 9.9h-.5"/><path d="M12 20.5v-8M9 15l3-3 3 3"/></svg></span>
             <span class="step-num" aria-hidden="true">4</span>
             <h3>Deploy to staging</h3>
-            <p>After a merge, Continuous Delivery deploys the exact commit that CI tested to staging on Render and waits until each service reports it.</p>
+            <p>After a merge, Continuous Delivery scans both Docker images, deploys the exact commit that CI tested to staging on Render, and waits until both services report that commit.</p>
           </li>
           <li class="step">
             <span class="step-node" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3h5M10.5 3v6.2L5.3 18a2 2 0 0 0 1.7 3h10a2 2 0 0 0 1.7-3l-5.2-8.8V3"/><path d="M7.6 15h8.8"/></svg></span>
             <span class="step-num" aria-hidden="true">5</span>
             <h3>Smoke tests and release candidate</h3>
-            <p>Smoke tests run against staging. Only if they pass does the pipeline record a release candidate. A failed deploy rolls back automatically.</p>
+            <p>Smoke tests run against staging, and the pipeline records a release candidate only if they pass. If the deploy or the smoke tests fail, staging rolls back to the last good release automatically.</p>
           </li>
           <li class="step step-human">
             <span class="step-node" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9.5" cy="8" r="3.5"/><path d="M3.5 20c.6-3.6 3-5.5 6-5.5 1.4 0 2.6.4 3.6 1.1"/><path d="m15.5 18 2 2 4-4.2"/></svg></span>
             <span class="step-num" aria-hidden="true">6</span>
             <h3>Production approval</h3>
-            <p>By design, a person approves: the sponsor or the team leader signs off before a release candidate is promoted. Deploying to KSU's own servers comes next, after the university's reviews.</p>
+            <p>A person must approve: the sponsor or the team leader signs off before a release candidate is promoted. Deploying to KSU's own servers comes next, after the university's reviews.</p>
           </li>
         </ol>
         <p class="note">
