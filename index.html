@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PEERS: Peer Evaluation System | KSU Capstone Team</title>
-  <meta name="description" content="PEERS is a web platform for peer evaluations in team-based courses. Our KSU capstone team made it production-ready with automated testing, Docker and a CI/CD pipeline.">
+  <meta name="description" content="PEERS is a web platform for peer evaluations in team-based courses. Our KSU capstone team made it ready for deployment with automated testing, Docker and a CI/CD pipeline.">
   <meta name="theme-color" content="#0b1b2e">
   <meta property="og:type" content="website">
   <meta property="og:title" content="PEERS: Peer Evaluation System | KSU Capstone Team">
-  <meta property="og:description" content="PEERS is a web platform for peer evaluations in team-based courses. Our KSU capstone team made it production-ready with automated testing, Docker and a CI/CD pipeline.">
+  <meta property="og:description" content="PEERS is a web platform for peer evaluations in team-based courses. Our KSU capstone team made it ready for deployment with automated testing, Docker and a CI/CD pipeline.">
   <meta property="og:url" content="https://projectpeers.github.io/">
   <meta property="og:image" content="https://projectpeers.github.io/share.jpg">
   <meta property="og:image:width" content="1200">
@@ -196,8 +196,8 @@
         <p class="kicker" aria-hidden="true">02 · Our project</p>
         <h2 id="project-title">Our project: productionizing PEERS</h2>
         <p class="lead">
-          The focus is not new features. It is turning the inherited app into a professionally
-          engineered product.
+          The focus is productionization: turning the inherited app into a professionally
+          engineered product. New features were limited to what the sponsor asked for.
         </p>
         <!-- The goals shown as a CI test run (js/project-runner.js plays it once when it first scrolls into view). -->
         <div class="runner">
@@ -218,7 +218,6 @@
               <h3>Out of scope</h3>
               <ul class="run-list run-skips">
               <li><span class="run-badge run-skip" aria-hidden="true">SKIP</span><span class="run-text">Redesigning the user interface</span></li>
-              <li><span class="run-badge run-skip" aria-hidden="true">SKIP</span><span class="run-text">New application features</span></li>
               <li><span class="run-badge run-skip" aria-hidden="true">SKIP</span><span class="run-text">Replacing the tech stack</span></li>
               <li><span class="run-badge run-skip" aria-hidden="true">SKIP</span><span class="run-text">A commercial production hosting environment</span></li>
               <li><span class="run-badge run-skip" aria-hidden="true">SKIP</span><span class="run-text">Migrating databases</span></li>
@@ -323,7 +322,7 @@
             <span class="step-node" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9.5" cy="8" r="3.5"/><path d="M3.5 20c.6-3.6 3-5.5 6-5.5 1.4 0 2.6.4 3.6 1.1"/><path d="m15.5 18 2 2 4-4.2"/></svg></span>
             <span class="step-num" aria-hidden="true">6</span>
             <h3>Production approval</h3>
-            <p>By design, a person approves: the sponsor or the team leader signs off before anything is promoted.</p>
+            <p>By design, a person approves: the sponsor or the team leader signs off before a release candidate is promoted. Deploying to KSU's own servers comes next, after the university's reviews.</p>
           </li>
         </ol>
         <p class="note">
@@ -344,7 +343,7 @@
             <h3><button type="button" class="person-toggle" aria-expanded="false" aria-controls="role-kh">Khoa Ho</button></h3>
             <p class="role">Team Leader</p>
             <div class="person-detail" id="role-kh"><ul class="fact-list">
-              <li>Led PEERS end to end, from planning and sponsor communication to the final release.</li>
+              <li>Led PEERS end to end, from planning and sponsor communication to final delivery.</li>
               <li>Maintains the GitHub repository and led the CI/CD pipeline and release process.</li>
               <li>Led the Render staging deployment and the frontend, backend and end-to-end testing.</li>
               <li>Fixed security issues and prepared the milestone reports and presentations.</li>
@@ -358,7 +357,7 @@
             <div class="person-detail" id="role-dg"><ul class="fact-list">
               <li>Designed the CI/CD architecture and the branch rules that protect the main branch.</li>
               <li>Built the CI and CD pipelines in GitHub Actions, so every pull request must pass the eight required checks before it can merge.</li>
-              <li>Wrote the release procedures, fixed the release workflow and prepared the final repository for delivery.</li>
+              <li>Wrote the release procedures and fixed the release workflow, and is preparing the final repository for delivery.</li>
             </ul></div>
           </li>
           <li class="card person">
@@ -377,7 +376,7 @@
             <p class="role">Requirements &amp; Security</p>
             <div class="person-detail" id="role-ln"><ul class="fact-list">
               <li>Validated the project&#39;s requirements and kept each one traceable to the tests that prove it.</li>
-              <li>Ran the security scans that check the code and its dependencies for known problems.</li>
+              <li>Tracked the results of the security scans that check the code and its dependencies for known problems.</li>
               <li>Wrote the assessment, testing and architecture documents that explain how PEERS is built and verified.</li>
             </ul></div>
           </li>
@@ -388,7 +387,7 @@
             <div class="person-detail" id="role-kg"><ul class="fact-list">
               <li>Wrote the backend unit and integration tests and the functional regression tests that catch broken features early.</li>
               <li>Automated the end-to-end instructor workflow, so the instructor&#39;s full path through the app is tested on every change.</li>
-              <li>Built the post-deploy smoke tests that check each staging release and trigger a rollback when it fails.</li>
+              <li>Built the post-deploy smoke tests that check each staging release and trigger a rollback when a release fails them.</li>
             </ul></div>
           </li>
         </ul>
@@ -400,7 +399,7 @@
       <div class="container">
         <p class="kicker" aria-hidden="true">05 · Mentors</p>
         <h2 id="mentors-title">Our sponsor and advisor</h2>
-        <p class="lead">The people who guided PEERS from the first requirement to the final release.</p>
+        <p class="lead">The people who guided PEERS from the first requirement to final delivery.</p>
         <ul class="mentors">
           <li class="mentor" data-hint="Meet our sponsor">
             <span class="mentor-mark" aria-hidden="true">GV</span>
@@ -478,9 +477,9 @@
         <strong>Credit where it is due:</strong> PEERS is a continuation of an earlier KSU senior
         capstone project, and the application itself was built by that team
         (<a href="https://github.com/SameerHerm/ProjectPeerEvaluation">original repository</a>).
-        Our team's work is everything that makes it production-ready.
+        Our team made it production-ready and added the features our sponsor requested.
       </p>
-      <p class="footer-small">Site content checked against the project repository on Nov 4, 2026.</p>
+      <p class="footer-small">Site content checked against the project repository on Dec 1, 2026.</p>
     </div>
   </footer>
 
