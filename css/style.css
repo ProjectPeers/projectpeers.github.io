@@ -276,8 +276,12 @@ p { margin: 0 0 1rem; }
   background: linear-gradient(90deg, transparent, rgba(255, 214, 120, .055), transparent);
 }
 /* Mentor details (js/team-reveal.js, same reveal as the team cards): the name opens the card's details. */
-.mentor { transition: opacity .45s ease, filter .45s ease, transform .45s ease, border-color .3s; }
-.mentor > .mentor-mark, .mentor > .mentor-body { position: relative; z-index: 1; }
+.mentor { transition: opacity .45s ease, filter .45s ease, transform .45s ease, border-color .3s; isolation: isolate; }
+/* The whole card is clickable: the name button's ::after (z-index 2) stretches over the card, so the text
+   column must not be a positioned box, or the click area stops at its edge. The shine sits behind the
+   content instead (z-index -1, kept above the card's background by isolation). */
+.mentor > .mentor-mark { position: relative; z-index: 1; }
+.mentor-shine { z-index: -1; }
 .mentor:has(.person-toggle:focus-visible) { outline: 3px solid var(--gold); outline-offset: 3px; }
 .js .mentor:hover { border-color: #3b5677; }
 .mentor:hover .person-hint { background: rgba(253, 187, 48, .1); border-color: var(--gold); }
