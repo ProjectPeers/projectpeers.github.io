@@ -334,6 +334,72 @@ p { margin: 0 0 1rem; }
 .mentors-quote blockquote p { margin: 0; font-family: "Times New Roman", "Noto Serif", Times, serif; font-style: italic; font-size: 1.3rem; line-height: 1.55; color: var(--ink); }
 .mentors-quote figcaption { margin: .6rem 0 0; font-family: var(--mono); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
 .mentors-quote figcaption + blockquote { margin-top: 1.75rem; }
+.mentors-quote .quote-lamp + .quote-walk { margin-top: 1.75rem; }
+
+/* The quotes' pointers (js/quote-cursors.js): a burning diya over Tagore, three people walking over Confucius.
+   The real cursor is hidden only while a shape is on, so without the script the quotes behave normally. */
+.quote-lamp.is-lit, .quote-lamp.is-lit *, .quote-walk.is-lit, .quote-walk.is-lit * { cursor: none; }
+.mentors-quote blockquote p { transition: text-shadow .4s ease; }
+.quote-lamp.is-lit blockquote p { text-shadow: 0 0 18px rgba(253, 187, 48, .28); }
+.quote-cursor {
+  position: fixed; left: 0; top: 0; z-index: 9999; pointer-events: none;
+  opacity: 0; transition: opacity .2s ease; will-change: transform;
+}
+.quote-cursor.is-on { opacity: 1; }
+.quote-cursor svg { position: relative; display: block; overflow: visible; }
+
+/* The lamp */
+.lamp-cursor { width: 48px; height: 48px; }
+.lamp-cursor svg { filter: drop-shadow(0 0 6px rgba(253, 160, 40, .55)); }
+.lamp-glow {
+  position: absolute; left: 50%; top: 30%; width: 150px; height: 150px; transform: translate(-50%, -50%);
+  border-radius: 50%; background: radial-gradient(circle, rgba(253, 187, 48, .22), rgba(253, 187, 48, 0) 65%);
+  animation: lamp-glow 2.4s ease-in-out infinite;
+}
+.lamp-flame { transform-box: fill-box; transform-origin: 50% 100%; animation: lamp-flicker 1.3s ease-in-out infinite; }
+@keyframes lamp-flicker {
+  0%, 100% { transform: scale(1, 1) skewX(0deg); }
+  20% { transform: scale(.96, 1.07) skewX(-3deg); }
+  45% { transform: scale(1.03, .95) skewX(2deg); }
+  70% { transform: scale(.98, 1.05) skewX(-1.5deg); }
+}
+@keyframes lamp-glow { 0%, 100% { opacity: .85; } 50% { opacity: 1; transform: translate(-50%, -50%) scale(1.08); } }
+
+/* The three walkers: "I" in white in the middle, the two teachers in gold, a man in a tunic and a woman in a dress. Each
+   arm and leg has a joint (elbow, knee); the limbs on the far side are a shade darker for depth. The whole time the
+   pointer is over the quote (.is-on) they lean in, step and bob, each a little out of step with the others;
+   .is-left turns them to walk the other way. Every joint turns about its own point in the drawing (inline
+   transform-origin, js/quote-cursors.js). */
+.walk-cursor { width: 76px; height: 42px; }
+.walk-cursor svg { transition: transform .2s ease; filter: drop-shadow(0 1px 3px rgba(0, 0, 0, .6)); }
+.walk-cursor.is-left svg { transform: scaleX(-1); }
+.walker { color: var(--gold); stroke: currentColor; fill: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.walker-me { color: #f4f6fb; }
+.walker .far { color: #b8862b; }
+.walker-me .far { color: #a3adc2; }
+.walker .torso { stroke-width: 4.2; }
+.walker .robe { stroke-width: 1.2; }
+.walker .belt { stroke: #7a5410; stroke-width: 1.3; }
+.walker .hair { color: #8a5a12; stroke-width: .6; }
+.walker g { transform-box: view-box; }
+.walk-cursor.is-on .walker-body { transform: rotate(6deg); }
+.walk-cursor.is-on .walker-bob { animation: walk-bob .3s ease-in-out infinite var(--d); }
+.walk-cursor.is-on .leg { animation: walk-thigh .6s ease-in-out infinite; }
+.walk-cursor.is-on .leg .lower { animation: walk-shin .6s ease-in-out infinite; }
+.walk-cursor.is-on .arm { animation: walk-arm .6s ease-in-out infinite; }
+.walk-cursor.is-on .arm .lower { animation: walk-forearm .6s ease-in-out infinite; }
+.walk-cursor.is-on .side-a, .walk-cursor.is-on .side-a .lower { animation-delay: var(--d); }
+.walk-cursor.is-on .side-b, .walk-cursor.is-on .side-b .lower { animation-delay: calc(var(--d) - .3s); }
+@keyframes walk-thigh { 0%, 100% { transform: rotate(26deg); } 50% { transform: rotate(-26deg); } }
+@keyframes walk-shin { 0%, 100% { transform: rotate(8deg); } 25% { transform: rotate(50deg); } 50% { transform: rotate(2deg); } 75% { transform: rotate(5deg); } }
+@keyframes walk-arm { 0%, 100% { transform: rotate(-24deg); } 50% { transform: rotate(22deg); } }
+@keyframes walk-forearm { 0%, 100% { transform: rotate(-38deg); } 50% { transform: rotate(-8deg); } }
+@keyframes walk-bob { 0%, 100% { transform: translateY(.6px); } 50% { transform: translateY(-.9px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .lamp-flame, .lamp-glow { animation: none; }
+  .walk-cursor .walker * { animation: none !important; }
+}
 
 /* Project */
 .two-col { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2.5rem; }
