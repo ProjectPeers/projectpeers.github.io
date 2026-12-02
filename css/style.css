@@ -577,4 +577,3 @@ p { margin: 0 0 1rem; }
 .li-link img { display: block; height: 20px; width: auto; }
 a.li-link:hover { background: #004182; }
 a.li-link:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
-.li-link-pending { pointer-events: none; }   /* link still to come: same look; a click falls through to the card */
