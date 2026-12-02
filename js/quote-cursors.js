@@ -3,11 +3,13 @@
    - Confucius ("When I walk along with two others..."): three people walking side by side, "I" in white in the
      middle and the two companions, the teachers, in gold: a man and a woman. They keep walking the whole time the pointer
      is over the quote, facing the way it last moved.
-   A CSS cursor image cannot animate, so each shape is an element that follows the pointer while the real cursor
-   is hidden over its quote (css .quote-cursor). Only with a mouse or trackpad (touch screens have no hover);
-   the animation holds still for reduced motion. `tip` is the pointer's hot spot in the drawing. */
+   A CSS cursor image cannot animate, so with a mouse or trackpad each shape is an element that follows the pointer
+   while the real cursor is hidden over its quote (css .quote-cursor). Phones and tablets have no hover, so there
+   each shape stands to the right of its quote instead (css .quote-figure), and the walkers turn around every three
+   seconds. The animation holds still for reduced motion. `tip` is the pointer's hot spot in the drawing. */
 (function () {
-  if (!window.matchMedia || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  if (!window.matchMedia) return;
+  var canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   var LAMP =
     '<span class="lamp-glow"></span>' +
@@ -85,6 +87,24 @@
     { zone: '.quote-lamp', cls: 'lamp-cursor', html: LAMP, tip: [24, 5] },
     { zone: '.quote-walk', cls: 'walk-cursor', html: WALK, tip: [38, 7] }
   ];
+
+  if (!canHover) {
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    shapes.forEach(function (s) {
+      var zone = document.querySelector(s.zone);
+      if (!zone) return;
+      var fig = document.createElement('div');
+      fig.className = 'quote-figure ' + s.cls + ' is-on';
+      fig.setAttribute('aria-hidden', 'true');
+      fig.innerHTML = s.html;
+      zone.classList.add('has-figure');
+      zone.appendChild(fig);
+      if (s.cls === 'walk-cursor' && !still) {
+        setInterval(function () { fig.classList.toggle('is-left'); }, 3000);
+      }
+    });
+    return;
+  }
 
   shapes.forEach(function (s) {
     var zone = document.querySelector(s.zone);

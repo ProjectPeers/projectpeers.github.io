@@ -348,6 +348,16 @@ p { margin: 0 0 1rem; }
 .quote-cursor.is-on { opacity: 1; }
 .quote-cursor svg { position: relative; display: block; overflow: visible; }
 
+/* Phones and tablets (no hover): the same shapes stand to the right of their quotes instead of following a pointer. */
+.has-figure { display: grid; grid-template-columns: 1fr auto; column-gap: .9rem; align-items: center; }
+.has-figure > blockquote, .has-figure > figcaption { grid-column: 1; }
+.has-figure > .quote-figure { grid-column: 2; grid-row: 1 / span 2; }
+.quote-figure { position: relative; pointer-events: none; }
+.quote-figure svg { position: relative; display: block; overflow: visible; width: 100%; height: 100%; }
+.quote-figure.lamp-cursor { width: 42px; height: 42px; }
+.quote-figure .lamp-glow { width: 96px; height: 96px; }
+.quote-figure.walk-cursor { width: 64px; height: 35px; }
+
 /* The lamp */
 .lamp-cursor { width: 48px; height: 48px; }
 .lamp-cursor svg { filter: drop-shadow(0 0 6px rgba(253, 160, 40, .55)); }
